@@ -2,3 +2,5 @@ branchName: integration
 level: 10
 mergeTargets:
   - uat
+targetUsername: test-krbigzql1565@example.com
+instanceUrl: https://app-connect-3033-dev-ed.scratch.my.salesforce.com

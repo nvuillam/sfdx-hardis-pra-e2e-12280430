@@ -6,3 +6,5 @@ replacementRules:
   - id: pra-endpoint
     values:
       uat: https://uat-branch.pra.example.com
+targetUsername: test-krbigzql1565@example.com
+instanceUrl: https://app-connect-3033-dev-ed.scratch.my.salesforce.com
