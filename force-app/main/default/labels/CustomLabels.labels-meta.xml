@@ -29,6 +29,13 @@
         <value>git-value</value>
     </labels>
     <labels>
+        <fullName>PRA_Story</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PRA_Story</shortDescription>
+        <value>story-git</value>
+    </labels>
+    <labels>
         <fullName>PRA_Uat_Only</fullName>
         <language>en_US</language>
         <protected>false</protected>
