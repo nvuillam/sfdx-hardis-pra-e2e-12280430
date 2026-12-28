@@ -1,0 +1,5 @@
+config/user/
+.sf/
+.sfdx/
+node_modules/
+hardis-report/

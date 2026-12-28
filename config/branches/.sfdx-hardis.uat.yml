@@ -1,0 +1,8 @@
+branchName: uat
+level: 20
+mergeTargets:
+  - preprod
+replacementRules:
+  - id: pra-endpoint
+    values:
+      uat: https://uat-branch.pra.example.com

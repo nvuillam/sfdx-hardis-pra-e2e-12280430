@@ -1,0 +1,65 @@
+projectName: sfdx-hardis-pra-e2e
+developmentBranch: integration
+useDeltaDeployment: true
+enableDeltaDeploymentBetweenMajorBranches: true
+testLevel: RunLocalTests
+enablePromotionBranches: true
+allowedPromotionSteps:
+  - source: integration
+    target: uat
+  - source: uat
+    target: preprod
+  - source: preprod
+    target: main
+replacementRules:
+  # One value per org; uat is changed by the uat branch file
+  - id: pra-endpoint
+    type: xml-value
+    files: "**/labels/CustomLabels.labels-meta.xml"
+    xmlPath: CustomLabels/labels[fullName=PRA_Endpoint]/value
+    values:
+      integration: https://int.pra.example.com
+      uat: https://uat-project.pra.example.com
+      preprod: https://preprod.pra.example.com
+      main: https://prod.pra.example.com
+    required: true
+  # A secret: PRA_SECRET_<BRANCH> of the CI variables, one per target branch
+  - id: pra-secret
+    type: xml-value
+    files: "**/labels/CustomLabels.labels-meta.xml"
+    xmlPath: CustomLabels/labels[fullName=PRA_Secret]/value
+    secret: PRA_SECRET
+  # Only when the target is uat
+  - id: pra-uat-only
+    type: xml-value
+    files: "**/labels/CustomLabels.labels-meta.xml"
+    xmlPath: CustomLabels/labels[fullName=PRA_Uat_Only]/value
+    value: uat-only
+    includeTargetBranches:
+      - uat
+  # Every target but main
+  - id: pra-not-main
+    type: xml-value
+    files: "**/labels/CustomLabels.labels-meta.xml"
+    xmlPath: CustomLabels/labels[fullName=PRA_Not_Main]/value
+    value: not-main
+    excludeTargetBranches:
+      - main
+  # A default here, the preprod value in the git provider issue
+  - id: pra-issue
+    type: xml-value
+    files: "**/labels/CustomLabels.labels-meta.xml"
+    xmlPath: CustomLabels/labels[fullName=PRA_Issue]/value
+    values:
+      default: project-value
+  # Regex find and replace in Apex, one host per org
+  - id: pra-apex-host
+    type: text
+    files: "**/classes/PRAEndpoints.cls"
+    find: 'https://dev\.pra\.example\.com'
+    regex: true
+    values:
+      integration: https://int-api.pra.example.com
+      uat: https://uat-api.pra.example.com
+      preprod: https://preprod-api.pra.example.com
+      main: https://prod-api.pra.example.com
