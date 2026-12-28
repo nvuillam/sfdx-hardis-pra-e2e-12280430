@@ -51,7 +51,7 @@ replacementRules:
     files: "**/labels/CustomLabels.labels-meta.xml"
     xmlPath: CustomLabels/labels[fullName=PRA_Issue]/value
     values:
-      default: project-value
+      default: s3-value
   # Regex find and replace in Apex, one host per org
   - id: pra-apex-host
     type: text
