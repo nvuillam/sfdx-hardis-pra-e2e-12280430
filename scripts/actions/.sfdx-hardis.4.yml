@@ -1,0 +1,13 @@
+commandsPreDeploy:
+  - id: e68b121b-a350-458c-b4b8-7d3f9ce2df73
+    label: PRA remove apex for main
+    type: remove-packagexml-items
+    command: ""
+    context: all
+    parameters:
+      packageXmlItems:
+        - ApexClass:PRAEndpoints
+    includeTargetBranches:
+      - main
+    allowFailure: false
+    runOnlyOnceByOrg: false
