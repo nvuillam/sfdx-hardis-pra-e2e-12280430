@@ -63,3 +63,11 @@ replacementRules:
       uat: https://uat-api.pra.example.com
       preprod: https://preprod-api.pra.example.com
       main: https://prod-api.pra.example.com
+  # Added by story S2, with its label
+  - id: pra-story
+    type: xml-value
+    files: "**/labels/CustomLabels.labels-meta.xml"
+    xmlPath: CustomLabels/labels[fullName=PRA_Story]/value
+    values:
+      default: story-default
+      preprod: story-preprod
