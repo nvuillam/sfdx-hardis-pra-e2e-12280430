@@ -4,35 +4,35 @@
         <fullName>PRA_Endpoint</fullName>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>PRA_Endpoint</shortDescription>
+        <shortDescription>PRA_Endpoint v1</shortDescription>
         <value>https://git.pra.example.com</value>
     </labels>
     <labels>
         <fullName>PRA_Issue</fullName>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>PRA_Issue</shortDescription>
+        <shortDescription>PRA_Issue v1</shortDescription>
         <value>git-value</value>
     </labels>
     <labels>
         <fullName>PRA_Not_Main</fullName>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>PRA_Not_Main</shortDescription>
+        <shortDescription>PRA_Not_Main v1</shortDescription>
         <value>git-value</value>
     </labels>
     <labels>
         <fullName>PRA_Secret</fullName>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>PRA_Secret</shortDescription>
+        <shortDescription>PRA_Secret v1</shortDescription>
         <value>git-value</value>
     </labels>
     <labels>
         <fullName>PRA_Uat_Only</fullName>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>PRA_Uat_Only</shortDescription>
+        <shortDescription>PRA_Uat_Only v1</shortDescription>
         <value>git-value</value>
     </labels>
 </CustomLabels>
